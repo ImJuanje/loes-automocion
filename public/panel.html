@@ -53,6 +53,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1p
 .vis{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;cursor:pointer;font:inherit;color:inherit}.vis:hover{background:#f4f4f5}
 .gr{margin-top:14px}.gr .cab{margin-bottom:6px}.sm{padding:4px 10px;font-size:.85rem}.btn:disabled{opacity:.6;cursor:wait}
 .cl{border:1px solid var(--line);border-radius:10px;padding:14px}.enl{margin-top:12px;background:var(--paper);padding:12px;border-radius:8px}.enl input{width:100%}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.dp{margin-left:12px;display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;vertical-align:middle}.dp small{color:var(--mute)}
 .fa-f{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 </style><link rel="icon" href="/logo.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0e0e10"></head>
 <body>
@@ -91,8 +92,20 @@ const decTxt=v=>{const d=v?.dec;if(!d)return"";const ok=d.resultado=="aprobado",
  return `<p class="${ok?"ok":"vbp"}" style="margin:0 0 8px">${ok?"✓ El cliente aprobó":"✕ El cliente rechazó"} la v${v.n} · ${f}</p>${d.mensaje?`<p style="margin:0 0 8px">«${esc(d.mensaje)}»</p>`:""}${d.ip?`<p class="mute" style="font-size:.82rem;margin:0 0 8px">Constancia: IP ${esc(d.ip)} · ${esc(d.ua||"navegador desconocido")} · huella ${esc(String(d.huella||"").slice(0,12))}</p>`:""}`};
 const tarjeta=o=>`<article class="tj" draggable="true" ondragstart="event.dataTransfer.setData('t','${o.id}')" onclick="abrir('${o.id}')">${o.foto?`<img src="${src(o.foto)}" alt="">`:`<div class="sf">Sin foto</div>`}<div><span class="mat">${esc(o.mat)}</span><div>${esc(o.marca)} ${esc(o.modelo)}</div><small>${esc(mots(o))}</small>${decBadge(o)}${o.vb=="pendiente"?'<small class="vbp">Pendiente de visto bueno</small>':""}${adm()?`<small class="mec">${esc(nom(o.mec))}</small>`:""}</div></article>`;
 function tablero(){let os=vis();if(adm()&&F!="*")os=os.filter(o=>F=="-"?!o.mec:o.mec==F);
- $("#v").innerHTML=(adm()?`<div class="bar"><label style="display:inline;font-weight:600">Mostrar<select onchange="F=this.value;tablero()" style="width:auto"><option value="*">Todos</option><option value="-" ${F=="-"?"selected":""}>Sin asignar</option>${D.equipo.map(u=>`<option value="${u.u}" ${F==u.u?"selected":""}>${esc(u.n)}</option>`).join("")}</select></label></div>`:"")
+ $("#v").innerHTML=(adm()?`<div class="bar"><label style="display:inline;font-weight:600">Mostrar<select onchange="F=this.value;tablero()" style="width:auto"><option value="*">Todos</option><option value="-" ${F=="-"?"selected":""}>Sin asignar</option>${D.equipo.map(u=>`<option value="${u.u}" ${F==u.u?"selected":""}>${esc(u.n)}</option>`).join("")}</select></label>${dpBotones()}</div>`:"")
  +`<div class="board">`+ESTADOS.map(e=>{const l=os.filter(o=>o.estado==e);return `<section class="col" ondragover="event.preventDefault()" ondrop="mover(event,'${e}')"><h2>${e}<span>${l.length}</span></h2>${e=="Entregado"?'<p class="vac">Suelta aquí el coche al entregarlo. Sale del tablero y queda en su historial.</p>':l.map(tarjeta).join("")||'<p class="vac">Sin vehículos</p>'}</section>`}).join("")+`</div>`}
+/* DATOS DE PRUEBA: cargan o quitan órdenes y mecánicos marcados como demo (lo real no se toca; no se crean facturas) */
+let DPMSG="";
+const dpBotones=()=>!API?"":`<span class="dp"><button class="btn sec sm dp-b" onclick="datosPrueba('cargar')">Cargar datos de prueba</button>${D.ordenes.some(o=>o.demo)?`<button class="btn sec sm dp-b" onclick="datosPrueba('quitar')">Quitar datos de prueba</button>`:""}<small id="dp-est" role="status" aria-live="polite">${esc(DPMSG)}</small></span>`;
+async function datosPrueba(a){
+ if(a=="quitar"&&!confirm("¿Quitar los datos de prueba?\n\nSe borran solo las órdenes y los mecánicos de prueba. Lo real no se toca."))return;
+ document.querySelectorAll(".dp-b").forEach(b=>b.disabled=true);
+ try{const r=await api("demo","POST",{accion:a});await cargar();if(F!="*"&&F!="-"&&!D.equipo.some(u=>u.u==F))F="*";
+  const n=(x,u,v)=>x+" "+(x==1?u:v);
+  DPMSG=a=="cargar"?(r.ordenes?`Cargadas ${n(r.ordenes,"orden","órdenes")} de prueba.`:"Los datos de prueba ya estaban cargados.")
+   :`Quitadas ${n(r.ordenes,"orden","órdenes")} de prueba.`+(r.conservadas?.length?` No se han quitado ${r.conservadas.join(", ")}: ya tienen factura.`:"");
+  tablero();setTimeout(()=>{DPMSG="";const e=$("#dp-est");if(e)e.textContent=""},8000)}
+ catch(x){document.querySelectorAll(".dp-b").forEach(b=>b.disabled=false);alert("No se ha podido: "+x.message)}}
 async function mover(ev,e){ev.preventDefault();const o=D.ordenes.find(x=>x.id==ev.dataTransfer.getData("t"));if(!o||o.estado===e)return;
  const ant=o.estado;o.estado=e;tablero();if(await save(o,["estado"])==0)o.estado=ant;if(vista=="tablero")tablero()}
 /* BUSCADOR: matrícula, cliente, teléfono o modelo, incluidos los coches ya entregados */
