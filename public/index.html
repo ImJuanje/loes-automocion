@@ -1,55 +1,92 @@
-<!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0e0e10">
-<title>Loes Automoción · Acceso</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loes Automoción · Taller en Tarazona de la Mancha</title>
+<meta name="description" content="Taller de mecánica, chapa y pintura en Tarazona de la Mancha (Albacete). Llama al 623 64 00 38.">
+<link rel="icon" href="/logo.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0e0e10">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font:16px/1.5 Barlow,system-ui,sans-serif;color:#18181b;background:#0e0e10;display:grid;place-items:center;padding:20px}
-.w{width:100%;max-width:400px}.brand{color:#fff;font:700 1.15rem "Barlow Semi Condensed";margin-bottom:14px}.brand b{color:#ff3b4a}
-.card{background:#fff;border-radius:10px;padding:26px 24px}h1{font:700 1.7rem "Barlow Semi Condensed";margin:0 0 4px}
-p{margin:0 0 14px;color:#5e5e66}label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
-input[type=text],input[type=password]{width:100%;padding:11px 12px;border:1px solid #d4d4d8;border-radius:8px;font:inherit}
-input:focus-visible,button:focus-visible{outline:3px solid #ff3b4a;outline-offset:1px}
-.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px}
-.btn{width:100%;margin-top:18px;border:0;border-radius:8px;padding:12px;background:#c8102e;color:#fff;font:600 1rem Barlow;cursor:pointer}
-.lnk{display:block;margin:14px auto 0;background:none;border:0;color:#c8102e;font:600 .92rem Barlow;text-decoration:underline;cursor:pointer}
-.plate{font:700 1.5rem "Barlow Semi Condensed",monospace;letter-spacing:.18em;text-align:center;text-transform:uppercase;background:#f6f2df;border:2px solid #18181b!important;border-left:14px solid #1c4fd8!important}
-#m{min-height:1.4em;margin-top:12px;color:#b3261e;font-size:.92rem}#m.ok{color:#1f7a4d}.hide{display:none}
-</style><link rel="icon" href="/logo.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0e0e10"></head><body><div class="w"><div class="brand" style="display:flex;align-items:center;gap:10px"><img src="/logo.jpg" alt="" width="40" height="40" style="border-radius:50%">Loes <b>Automoción</b></div>
-<div class="card">
-<form id="f"><h1>Acceso al taller</h1><p>Entra con tu usuario y contraseña.</p>
-<label for="u">Usuario</label><input type="text" id="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-<label for="p">Contraseña</label><input type="password" id="p" autocomplete="current-password" autocapitalize="none" autocorrect="off" required>
-<label class="chk"><input type="checkbox" id="k"> Mantener sesión en este dispositivo</label>
-<button class="btn">Entrar</button><button type="button" class="lnk" id="ir-alta">Tengo un código de alta</button><button type="button" class="lnk" id="ir-olvido">He olvidado mi contraseña</button></form>
-<form id="a" class="hide" autocomplete="off"><h1>Activa tu cuenta</h1><p>Usa el código que te ha dado tu taller.</p>
-<label for="ac">Código de alta</label><input type="text" id="ac" class="plate" maxlength="10" required placeholder="A1B2C3D4E5">
-<label for="au">Elige un usuario</label><input type="text" id="au" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-<label for="ap">Crea una contraseña (mínimo 8 caracteres)</label><input type="password" id="ap" autocomplete="new-password" minlength="8" required>
-<button class="btn">Crear mi cuenta</button><button type="button" class="lnk" id="ir-login">Volver a entrar</button></form>
-<form id="r" class="hide" autocomplete="off"><h1>Nueva contraseña</h1><p>Pide a tu taller un código de restablecimiento y escríbelo aquí. Vale 24 horas y una sola vez.</p>
-<label for="ru">Tu usuario</label><input type="text" id="ru" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-<label for="rc">Código de restablecimiento</label><input type="text" id="rc" class="plate" maxlength="10" required placeholder="A1B2C3D4E5">
-<label for="rp">Contraseña nueva (mínimo 8 caracteres)</label><input type="password" id="rp" autocomplete="new-password" minlength="8" maxlength="200" required>
-<button class="btn">Cambiar contraseña</button><button type="button" class="lnk" id="ir-login2">Volver a entrar</button></form>
-<div id="m" role="status" aria-live="polite"></div></div></div>
+:root{--bg:#0e0e10;--bg2:#17171a;--tx:#ededf0;--mut:#a3a3ab;--red:#d4142f;--sil:#c9c9cf;--ln:#2a2a2f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Barlow,system-ui,sans-serif}
+a{color:inherit}.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Impact,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:1;margin:0}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav img{width:42px;height:42px;border-radius:50%}nav .lg{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
+.btn.o{background:none;border:2px solid var(--sil);color:var(--sil)}
+.hero{padding:70px 0 80px;background:radial-gradient(circle at 75% 30%,#3a0a12 0,transparent 55%);border-bottom:4px solid var(--red)}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--red);color:#ff5a6b;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem)}.hero h1 span{color:var(--red)}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:30em;margin:18px 0 28px}
+.hero img{width:100%;max-width:400px;border-radius:50%;box-shadow:0 0 0 6px var(--bg2),0 0 60px #d4142f40;justify-self:center}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:70px 0}h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:30px}h2 span{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.srv{background:var(--bg2);border:1px solid var(--ln);border-top:4px solid var(--red);padding:26px}
+.srv b{font-size:2rem}.srv h3{font-size:1.6rem;margin:10px 0 8px}.srv p{color:var(--mut);margin:0}
+.val{border-left:3px solid var(--sil);padding-left:16px}.val h3{font-size:1.3rem;margin-bottom:6px}.val p{margin:0;color:var(--mut)}
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+table{width:100%;border-collapse:collapse}td{padding:10px 0;border-bottom:1px solid var(--ln)}td+td{text-align:right;font-weight:600}
+iframe{width:100%;height:300px;border:0;border-radius:8px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mut);font-size:.9rem}footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav .lk{display:flex;gap:22px}nav .lk a{text-decoration:none;color:var(--mut);font-weight:600}nav .lk a:hover{color:#fff}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.about p{color:var(--mut);margin:0 0 14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.nums div{background:var(--bg);border:1px solid var(--ln);padding:18px;text-align:center}.nums b{display:block;font:italic 800 2rem "Barlow Semi Condensed";color:var(--red)}
+.rv{background:var(--bg2);border:1px solid var(--ln);padding:22px;margin:0}.rv .st{color:#f5b301;letter-spacing:2px}.rv p{margin:10px 0;color:var(--tx)}.rv cite{color:var(--mut);font-style:normal;font-size:.9rem}
+.vacio{text-align:center;border:2px dashed var(--ln);padding:40px 20px;color:var(--mut)}.vacio b{display:block;color:var(--tx);font-size:1.2rem;margin-bottom:6px}
+form label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+form input,form textarea,form select{width:100%;background:var(--bg2);border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:12px;font:inherit}
+form input:focus,form textarea:focus,form select:focus{outline:2px solid var(--red);border-color:transparent}
+form .btn{border:0;cursor:pointer;margin-top:16px;font-size:1rem}#fm{margin-top:12px;min-height:1.4em}.hp{display:none}
+.mapa iframe{height:100%;min-height:380px}.mapa p{color:var(--mut)}
+@media(max-width:760px){nav .lk{display:none}.about{grid-template-columns:1fr}}
+@media(max-width:760px){.hero .w,.inf{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero img{max-width:240px;grid-row:1}}
+</style></head><body>
+<nav><div class="w"><a class="lg" href="#"><img src="/logo.jpg" alt="Loes Automoción">Loes Automoción</a><div class="lk"><a href="#nosotros">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#resenas">Reseñas</a><a href="#contacto">Contacto</a></div><a class="btn" href="tel:+34623640038">📞 Llamar</a></div></nav>
+<header class="hero"><div class="w"><div>
+<span class="tag">Nuevo taller en Tarazona</span>
+<h1>Tu coche,<br>en <span>buenas manos</span></h1>
+<p>Nace Loes Automoción, un taller creado para cuidar de tu vehículo como se merece. Mecánica, chapa y pintura con profesionalidad y atención a cada detalle.</p>
+<div class="cta"><a class="btn" href="https://wa.me/34623640038?text=Hola%2C%20quiero%20pedir%20cita">Pedir cita por WhatsApp</a><a class="btn o" href="#contacto">Contactar</a></div>
+</div><img src="/logo.jpg" alt="Logo Loes Automoción" width="400" height="400"></div></header>
+<section id="nosotros" style="background:var(--bg2)"><div class="w about"><div>
+<h2>Quiénes <span>somos</span></h2>
+<p>Loes Automoción es un taller nuevo en Tarazona de la Mancha, nacido con una idea clara: cuidar de cada vehículo como se merece.</p>
+<p>Somos mecánicos de la zona y sabemos que tu coche es tu día a día. Por eso te explicamos qué le pasa, te damos el presupuesto antes de empezar y cuidamos cada detalle hasta la entrega.</p>
+</div><div class="nums"><div><b>3</b>especialidades</div><div><b>100%</b>presupuesto previo</div><div><b>6</b>días a la semana</div></div></div></section>
+<section id="servicios"><div class="w"><h2>Qué <span>hacemos</span></h2><div class="grid">
+<div class="srv"><b>🔧</b><h3>Mecánica</h3><p>Mantenimiento, revisiones, diagnosis y reparaciones para que tu coche funcione como el primer día.</p></div>
+<div class="srv"><b>🚘</b><h3>Chapa y carrocería</h3><p>Reparamos golpes, abolladuras y daños de carrocería dejando un acabado limpio.</p></div>
+<div class="srv"><b>🎨</b><h3>Pintura</h3><p>Pintamos piezas o el vehículo completo, igualando el color para que no se note la reparación.</p></div>
+</div></div></section>
+<section id="resenas" style="background:var(--bg2)"><div class="w"><h2>Lo que dicen <span>nuestros clientes</span></h2><div class="grid" id="rv"></div></div></section>
+<section id="contacto"><div class="w"><h2>Contacto y <span>ubicación</span></h2><div class="inf">
+<form name="contacto" method="POST" data-netlify="true" netlify-honeypot="web" id="form">
+<input type="hidden" name="form-name" value="contacto"><p class="hp"><label>No rellenar <input name="web"></label></p>
+<label for="n">Nombre</label><input id="n" name="nombre" required autocomplete="name">
+<label for="t">Teléfono</label><input id="t" name="telefono" type="tel" required autocomplete="tel">
+<label for="s">¿Qué necesitas?</label><select id="s" name="servicio"><option>Mecánica</option><option>Chapa y carrocería</option><option>Pintura</option><option>Otro / no lo sé</option></select>
+<label for="v">Vehículo (opcional)</label><input id="v" name="vehiculo" placeholder="Marca, modelo y año">
+<label for="m">Mensaje</label><textarea id="m" name="mensaje" rows="4" required></textarea>
+<button class="btn" type="submit">Enviar consulta</button><div id="fm" role="status"></div></form>
+<div class="mapa"><iframe loading="lazy" title="Mapa de Loes Automoción" src="https://maps.google.com/maps?q=C.%20Cta.%20de%20los%20Pinichos%201%2C%2002100%20Tarazona%20de%20la%20Mancha&output=embed"></iframe>
+<p>📍 C. Cta. de los Pinichos, 1 · 02100 Tarazona de la Mancha (Albacete)<br>📞 <a href="tel:+34623640038">623 64 00 38</a> · <a href="https://www.instagram.com/loes_automocion/">@loes_automocion</a></p>
+<table><tr><td>Lunes a viernes</td><td>8:30–14:00 · 16:00–19:30</td></tr><tr><td>Sábados</td><td>8:30–14:00</td></tr><tr><td>Domingos</td><td>Cerrado</td></tr></table></div>
+</div></div></section>
 <script>
-const $=i=>document.getElementById(i),msg=(t,ok)=>{$("m").textContent=t||"";$("m").className=ok?"ok":""};
-const post=(r,b)=>fetch("/api/auth/"+r,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});
-const err=async r=>(await r.json().catch(()=>({}))).error||"Algo ha fallado. Inténtalo de nuevo.";
-const dest=rol=>location.href=rol=="admin"?"/panel.html":"/mecanico.html";
-const vista=v=>{$("f").classList.toggle("hide",v!="f");$("a").classList.toggle("hide",v!="a");$("r").classList.toggle("hide",v!="r");msg("")};
-$("ir-alta").onclick=()=>vista("a");$("ir-login").onclick=()=>vista("f");$("ir-olvido").onclick=()=>{$("ru").value=$("u").value;vista("r")};$("ir-login2").onclick=()=>vista("f");
-fetch("/api/auth/yo").then(async r=>{if(r.ok)dest((await r.json()).rol)}).catch(()=>{});
-$("f").onsubmit=async e=>{e.preventDefault();msg("Entrando…");
- const r=await post("login",{usuario:$("u").value,password:$("p").value,mantener:$("k").checked});
- r.ok?dest((await r.json()).rol):msg(await err(r))};
-$("a").onsubmit=async e=>{e.preventDefault();msg("Creando tu cuenta…");
- const r=await post("activar",{codigo:$("ac").value,usuario:$("au").value,password:$("ap").value});
- if(r.ok){$("u").value=$("au").value;$("p").value="";vista("f");msg("Cuenta creada. Ya puedes entrar.",true);$("p").focus()}else msg(await err(r))};
-$("r").onsubmit=async e=>{e.preventDefault();msg("Cambiando la contraseña…");
- const r=await post("restablecer",{usuario:$("ru").value,codigo:$("rc").value,password:$("rp").value});
- if(r.ok){$("u").value=$("ru").value;$("p").value="";$("rc").value="";$("rp").value="";vista("f");msg("Contraseña cambiada. Ya puedes entrar con la nueva.",true);$("p").focus()}else msg(await err(r))};
-</script></body></html>
+// RESEÑAS: añade aquí las reales cuando lleguen, p. ej. {nombre:"Antonio G.", estrellas:5, texto:"Muy buen trato y rápidos."}
+const RESENAS=[];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rv=document.getElementById("rv");
+if(!RESENAS.length){rv.style.display="block";rv.innerHTML='<div class="vacio"><b>Acabamos de abrir 🚀</b>Pronto verás aquí las opiniones de nuestros clientes. ¿Ya has pasado por el taller? <a href="https://wa.me/34623640038?text=Os%20dejo%20mi%20opini%C3%B3n%3A%20">Cuéntanos qué tal</a>.</div>'}
+else rv.innerHTML=RESENAS.map(r=>`<figure class="rv"><div class="st" aria-label="${r.estrellas} de 5 estrellas">${"★".repeat(r.estrellas)}${"☆".repeat(5-r.estrellas)}</div><p>“${esc(r.texto)}”</p><cite>— ${esc(r.nombre)}</cite></figure>`).join("");
+const f=document.getElementById("form"),fm=document.getElementById("fm");
+f.addEventListener("submit",async e=>{e.preventDefault();fm.textContent="Enviando…";
+try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
+if(!r.ok)throw 0;f.reset();fm.textContent="✅ ¡Recibido! Te llamamos lo antes posible.";}
+catch{fm.textContent="No se pudo enviar. Llámanos al 623 64 00 38.";}});
+</script>
+<footer><div class="w"><span>© 2026 Loes Automoción · Chapa · Pintura · Mecánica</span><a href="/acceso.html">Acceso taller</a></div></footer>
+</body></html>

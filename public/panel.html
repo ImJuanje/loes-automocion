@@ -245,7 +245,7 @@ $("#fd").addEventListener("close",()=>{FACT=null});
 $("#fd").addEventListener("close",pintar);
 /* API (si no hay servidor, la página sigue en modo demostración) */
 let EQ=[],API=false;
-const api=async(r,m="GET",b)=>{const x=await fetch("/api/"+r,{method:m,headers:{"content-type":"application/json"},body:b?JSON.stringify(b):undefined});const j=await x.json().catch(()=>({}));if(x.status==403)location.href="/";if(!x.ok){const e=new Error(j.error||"Algo ha fallado");e.actual=j.actual;throw e}return j};
+const api=async(r,m="GET",b)=>{const x=await fetch("/api/"+r,{method:m,headers:{"content-type":"application/json"},body:b?JSON.stringify(b):undefined});const j=await x.json().catch(()=>({}));if(x.status==403)location.href="/acceso.html";if(!x.ok){const e=new Error(j.error||"Algo ha fallado");e.actual=j.actual;throw e}return j};
 const src=f=>String(f).startsWith("data:")?f:"/api/fotos/"+f;
 /* GUARDADO CON CONTROL DE VERSIÓN. Cada orden lleva un número de versión (rev). Se envía la que tenías en pantalla y SOLO los campos que cambias:
    si otra persona ha cambiado ESE mismo campo mientras tanto, el servidor no pisa su cambio: devuelve la orden actual (409) y aquí se carga.
@@ -266,7 +266,7 @@ const comprime=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1000/Ma
 async function cargar(){try{const[e,a,os]=await Promise.all([api("equipo"),api("ajustes"),api("ordenes")]);EQ=e;D.ordenes=os;D.vb=a.vistoBuenoActivo;D.motivos=a.motivos;
  D.equipo=[{u:"admin",n:"Admin",rol:"admin",libre:true},...e.filter(u=>u.activo).map(u=>({u:u.usuario,n:u.nombre||u.usuario,rol:"mecanico",libre:u.libre}))];
  API=true}catch(x){API=false}}
-async function salir(){await fetch("/api/auth/logout",{method:"POST"});location.href="/"}
+async function salir(){await fetch("/api/auth/logout",{method:"POST"});location.href="/acceso.html"}
 
 /* 5. EQUIPO */
 const sw=(on,fn,l)=>`<label class="swl"><input type="checkbox" class="sw" ${on?"checked":""} onchange="${fn}"><span>${l}</span></label>`;

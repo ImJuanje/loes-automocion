@@ -62,12 +62,12 @@ const mots=o=>[...o.mot,...(o.otro?[o.otro]:[])].join(", "),src=f=>"/api/fotos/"
 let YO={},VB=false,MOT=[],OS=[],vista="tablero",cur=null,fotoTmp="";
 
 const api=async(r,m="GET",b)=>{const x=await fetch("/api/"+r,{method:m,headers:{"content-type":"application/json"},body:b?JSON.stringify(b):undefined});
- const j=await x.json().catch(()=>({}));if(x.status==401||x.status==403){location.href="/";throw new Error("Sesión caducada")}
+ const j=await x.json().catch(()=>({}));if(x.status==401||x.status==403){location.href="/acceso.html";throw new Error("Sesión caducada")}
  if(!x.ok){const e=new Error(j.error||"Algo ha fallado");e.actual=j.actual;throw e}return j};
 async function cargar(){const[y,a,os]=await Promise.all([api("auth/yo"),api("ajustes"),api("ordenes")]);
  if(y.rol=="admin"){location.href="/panel.html";return false}
  YO=y;VB=a.vistoBuenoActivo;MOT=a.motivos;OS=os;$("#yo").textContent=y.nombre||y.usuario;return true}
-async function salir(){await fetch("/api/auth/logout",{method:"POST"});location.href="/"}
+async function salir(){await fetch("/api/auth/logout",{method:"POST"});location.href="/acceso.html"}
 const NAVS=[["tablero","Tablero"],["buscar","Buscar"],["entrada","Nueva entrada"]];
 const ir=v=>{vista=v;pintar()};
 function pintar(){$("#nav").innerHTML=NAVS.map(([k,t])=>`<button class="${vista==k?"on":""}" onclick="ir('${k}')">${t}</button>`).join("");({tablero,buscar,entrada})[vista]()}
