@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0e0e10">
+<title>Mecánico · Loes Automoción</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e0e10;--steel:#c8102e;--paper:#efeff1;--ink:#18181b;--mute:#5e5e66;--line:#d4d4d8;--ok:#1f7a4d;--plate:#f6f2df;--r:10px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:16px/1.45 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,.mat{font-family:"Barlow Semi Condensed",sans-serif;margin:0}
+button,select,input,textarea{font:inherit}
+.top{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.brand{font:700 1.15rem "Barlow Semi Condensed";margin-right:6px}.brand b{color:#ff3b4a}
+nav{display:flex;gap:6px;flex:1}nav button{border:0;background:none;color:#d6d6db;padding:7px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+nav button.on{background:#ffffff22;color:#fff}
+.yo{font-size:.9rem;color:#b4b4bb}
+main{padding:16px}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start;scroll-snap-type:x proximity}
+.col{flex:0 0 min(270px,82vw);background:#e4e4e7;border-radius:var(--r);padding:10px;min-height:140px;scroll-snap-align:start}
+.col h2{font-size:1.05rem;display:flex;justify-content:space-between;margin-bottom:8px}.col h2 span{color:var(--mute)}
+.vac{color:var(--mute);font-size:.88rem;margin:6px 2px}
+.tj{background:#fff;border-radius:8px;padding:8px;margin-bottom:8px;display:flex;gap:10px;cursor:pointer;box-shadow:0 1px 2px #0002}
+.tj img,.sf{width:64px;height:64px;border-radius:6px;object-fit:cover;flex:none;background:#e0e0e4;color:var(--mute);font-size:.7rem;display:grid;place-items:center;text-align:center}
+.tj small{display:block;color:var(--mute);line-height:1.25}
+.mat{display:inline-block;background:var(--plate);border:1.5px solid var(--ink);border-left:8px solid #1c4fd8;border-radius:4px;padding:0 8px;letter-spacing:.12em;font-size:1.05rem}
+.card{background:#fff;border-radius:var(--r);padding:18px;max-width:720px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ff3b4a;outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;border:1px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer}
+.chips input{width:auto}
+.btn{border:0;border-radius:8px;padding:10px 16px;background:var(--steel);color:#fff;font-weight:600;cursor:pointer}.btn.sec{background:#e4e4e7;color:var(--ink)}
+.btn.sm{padding:4px 10px;font-size:.85rem;margin-top:6px}.btn:disabled{opacity:.6;cursor:wait}
+.hide{display:none!important}
+dialog{border:0;border-radius:14px;padding:0;width:min(720px,100%);max-height:92vh}dialog::backdrop{background:#0b1b3acc}
+.fh{display:flex;gap:14px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}.fh img,.fh .sf{width:92px;height:92px;border-radius:8px;object-fit:cover}
+.fb{padding:4px 16px 18px}.fb h2{font-size:1.1rem;margin:18px 0 6px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem}td:last-child,th:last-child{text-align:right}
+.tot{text-align:right;margin-top:8px}.ok{color:var(--ok);font-weight:600}
+.vbp{color:#b45309;font-weight:600}.mute{color:var(--mute)}
+.hist{padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.chip{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:10px;background:#e4e4e7;color:var(--mute)}.chip.fin{background:#d9f2e4;color:var(--ok)}
+.vis{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;cursor:pointer;font:inherit;color:inherit}.vis:hover{background:#f4f4f5}
+.gr{margin-top:14px}.gr .cab{margin-bottom:6px}.sm{padding:4px 10px;font-size:.85rem}
+.pl{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:8px;align-items:end}
+@media(max-width:560px){.pl{grid-template-columns:1fr 1fr}.pl>:first-child{grid-column:1/-1}.pl .btn{grid-column:1/-1}}
+.cl{border:1px solid var(--line);border-radius:10px;padding:14px}.enl{margin-top:12px;background:var(--paper);padding:12px;border-radius:8px}.enl input{width:100%}.btn[disabled]{opacity:.5;cursor:not-allowed}
+</style><link rel="icon" href="/logo.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0e0e10"></head>
+<body>
+<header class="top"><span class="brand" style="display:inline-flex;align-items:center;gap:8px"><img src="/logo.jpg" alt="" width="30" height="30" style="border-radius:50%">Loes <b>Automoción</b></span><nav id="nav"></nav>
+<span class="yo" id="yo"></span><button class="btn sec" onclick="salir()">Salir</button></header>
+<main id="v"><p class="mute">Cargando…</p></main>
+<dialog id="fd"></dialog>
+<script>
+const ESTADOS=["Recibido","Diagnóstico","Esperando aprobación","En reparación","Listo","Entregado"];
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=x=>x.toLocaleString("es-ES",{style:"currency",currency:"EUR"}),tot=o=>o.pres.reduce((s,l)=>s+ +l.i,0);
+const mots=o=>[...o.mot,...(o.otro?[o.otro]:[])].join(", "),src=f=>"/api/fotos/"+f;
+let YO={},VB=false,MOT=[],OS=[],vista="tablero",cur=null,fotoTmp="";
+
+const api=async(r,m="GET",b)=>{const x=await fetch("/api/"+r,{method:m,headers:{"content-type":"application/json"},body:b?JSON.stringify(b):undefined});
+ const j=await x.json().catch(()=>({}));if(x.status==401||x.status==403){location.href="/";throw new Error("Sesión caducada")}
+ if(!x.ok){const e=new Error(j.error||"Algo ha fallado");e.actual=j.actual;throw e}return j};
+async function cargar(){const[y,a,os]=await Promise.all([api("auth/yo"),api("ajustes"),api("ordenes")]);
+ if(y.rol=="admin"){location.href="/panel.html";return false}
+ YO=y;VB=a.vistoBuenoActivo;MOT=a.motivos;OS=os;$("#yo").textContent=y.nombre||y.usuario;return true}
+async function salir(){await fetch("/api/auth/logout",{method:"POST"});location.href="/"}
+const NAVS=[["tablero","Tablero"],["buscar","Buscar"],["entrada","Nueva entrada"]];
+const ir=v=>{vista=v;pintar()};
+function pintar(){$("#nav").innerHTML=NAVS.map(([k,t])=>`<button class="${vista==k?"on":""}" onclick="ir('${k}')">${t}</button>`).join("");({tablero,buscar,entrada})[vista]()}
+const fechaHora=t=>new Date(t).toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"});
+const nMat=s=>String(s??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+
+/* 1. TABLERO: solo mis vehículos en el taller */
+const mios=()=>OS.filter(o=>o.mec===YO.usuario&&o.estado!=="Entregado");
+const sig=o=>ESTADOS[ESTADOS.indexOf(o.estado)+1];
+/* Respuesta del cliente al presupuesto (la IP y el navegador solo les llegan al admin) */
+const decBadge=o=>{const d=(o.presV||[]).at(-1)?.dec;return d?`<small class="${d.resultado=="aprobado"?"ok":"vbp"}">Cliente ${d.resultado=="aprobado"?"aprobó":"rechazó"} el presupuesto</small>`:""};
+const decTxt=v=>{const d=v?.dec;if(!d)return"";const ok=d.resultado=="aprobado",f=new Date(d.fecha).toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"});
+ return `<p class="${ok?"ok":"vbp"}" style="margin:0 0 8px">${ok?"✓ El cliente aprobó":"✕ El cliente rechazó"} la v${v.n} · ${f}</p>${d.mensaje?`<p style="margin:0 0 8px">«${esc(d.mensaje)}»</p>`:""}${d.ip?`<p class="mute" style="font-size:.82rem;margin:0 0 8px">Constancia: IP ${esc(d.ip)} · ${esc(d.ua||"navegador desconocido")} · huella ${esc(String(d.huella||"").slice(0,12))}</p>`:""}`};
+const tarjeta=o=>`<article class="tj" draggable="true" ondragstart="event.dataTransfer.setData('t','${o.id}')" onclick="abrir('${o.id}')">${o.foto?`<img src="${src(o.foto)}" alt="">`:`<div class="sf">Sin foto</div>`}<div><span class="mat">${esc(o.mat)}</span><div>${esc(o.marca)} ${esc(o.modelo)}</div><small>${esc(mots(o))}</small>${decBadge(o)}<button class="btn sm" aria-label="Pasar a ${esc(sig(o))}" onclick="event.stopPropagation();poner('${o.id}','${esc(sig(o))}')">${sig(o)=="Entregado"?"Entregar":"Avanzar ›"}</button></div></article>`;
+function tablero(){const os=mios();
+ $("#v").innerHTML=`<div class="board">`+ESTADOS.map(e=>{const l=os.filter(o=>o.estado==e);
+ return `<section class="col" ondragover="event.preventDefault()" ondrop="soltar(event,'${e}')"><h2>${e}<span>${e=="Entregado"?"":l.length}</span></h2>${e=="Entregado"?'<p class="vac">Suelta aquí el coche al entregarlo. Sale del tablero y queda en su historial.</p>':l.map(tarjeta).join("")||'<p class="vac">Sin vehículos</p>'}</section>`}).join("")+`</div>`+(os.length?"":'<p class="mute" style="margin-top:12px">Aún no tienes vehículos. Da de alta uno en «Nueva entrada».</p>')}
+function soltar(ev,e){ev.preventDefault();poner(ev.dataTransfer.getData("t"),e)}
+async function poner(id,e){const o=OS.find(x=>x.id==id);if(!o||o.estado===e)return;
+ if(e==="Entregado"&&!confirm(`¿Marcar ${o.mat} como entregado?`))return;
+ const ant=o.estado;o.estado=e;tablero();
+ if(await save(o,["estado"])==0)o.estado=ant;
+ if(vista=="tablero")tablero()}
+
+/* BUSCADOR: matrícula, cliente, teléfono o modelo. Solo ve lo que el servidor le deja ver a este mecánico (sus coches y su historial). */
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),nTxt=s=>norm(s).replace(/\s+/g," ").trim(),nClave=s=>norm(s).replace(/[^a-z0-9]/g,"");
+const coincide=(o,q)=>{const hay=nTxt([o.mat,o.cli,o.tel,o.marca,o.modelo,o.otro].join(" ")),m=nClave(o.mat),t=nClave(o.tel);
+ return nTxt(q).split(" ").filter(Boolean).every(w=>{const c=nClave(w);return hay.includes(w)||(c&&(m.includes(c)||t.includes(c)))})};
+let BQ="";
+function buscar(){$("#v").innerHTML=`<div class="card"><h1>Buscar</h1><label for="q">Matrícula, cliente, teléfono o modelo</label><input id="q" type="search" value="${esc(BQ)}" placeholder="Ej.: 4821KLM o Ana Ruiz" autocomplete="off" autocapitalize="none" oninput="BQ=this.value;resultados()"><div id="res"></div></div>`;resultados()}
+function resultados(){const box=$("#res");if(!box)return;const q=BQ.trim();
+ if(!q){box.innerHTML='<p class="mute" style="margin-top:12px">Escribe para buscar entre tus vehículos y su historial, también los ya entregados.</p>';return}
+ const placas=new Set(OS.filter(o=>coincide(o,q)).map(o=>nMat(o.mat)));
+ if(!placas.size){box.innerHTML='<p class="mute" style="margin-top:12px">Sin resultados.</p>';return}
+ box.innerHTML=[...placas].slice(0,30).map(m=>{const v=OS.filter(o=>nMat(o.mat)==m).sort((a,b)=>b.creado-a.creado),u=v[0];
+  return `<div class="gr"><div class="cab"><span class="mat">${esc(u.mat)}</span> <b>${esc(u.marca)} ${esc(u.modelo)}</b> <span class="mute">${u.anio||""}</span><div>${esc(u.cli)} · <a href="tel:${esc(u.tel)}">${esc(u.tel)}</a></div></div>`
+   +v.map(o=>`<button class="vis" onclick="abrir('${o.id}')"><b>${esc(o.fecha)}</b><span>${esc(mots(o))}</span><span class="chip ${o.estado=="Entregado"?"fin":""}">${esc(o.estado)}</span><span class="mute">${(+o.km).toLocaleString("es-ES")} km</span></button>`).join("")+`</div>`}).join("")
+  +(placas.size>30?'<p class="mute">Hay más resultados: afina la búsqueda.</p>':"")}
+
+/* 2. ALTA DE VEHÍCULO */
+function entrada(){fotoTmp="";
+ $("#v").innerHTML=`<form class="card" onsubmit="guardar(event)"><h1>Nueva entrada</h1>
+ <div class="grid"><div><label for="e-mat">Matrícula</label><input id="e-mat" required onblur="auto()" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase"></div><div><label for="e-km">Kilómetros</label><input id="e-km" type="number" inputmode="numeric" min="0" required></div>
+ <div><label for="e-marca">Marca</label><input id="e-marca" required></div><div><label for="e-modelo">Modelo</label><input id="e-modelo" required></div><div><label for="e-anio">Año</label><input id="e-anio" type="number" inputmode="numeric" min="1950" max="2030" required></div>
+ <div><label for="e-foto">Foto del vehículo</label><input id="e-foto" type="file" accept="image/*" capture="environment" onchange="leer(this)"></div>
+ <div><label for="e-cli">Cliente</label><input id="e-cli" required></div><div><label for="e-tel">Teléfono</label><input id="e-tel" type="tel" required></div></div>
+ <label>Motivo de la visita</label><div class="chips">${MOT.map(m=>`<label><input type="checkbox" name="mot" value="${esc(m)}">${esc(m)}</label>`).join("")}<label><input type="checkbox" id="e-otrochk" onchange="$('#e-otro').classList.toggle('hide',!this.checked)">Otro</label></div>
+ <input id="e-otro" class="hide" placeholder="Describe el motivo" style="margin-top:8px">
+ <p class="mute" style="margin:14px 0 0">El vehículo quedará asignado a ti.</p>
+ <p style="margin-top:12px"><button class="btn" id="e-ok">Registrar entrada</button></p></form>`}
+function leer(i){const f=i.files[0];fotoTmp="";if(f)comprime(f).then(d=>fotoTmp=d).catch(()=>alert("No se ha podido leer la foto"))}
+async function auto(){const m=nMat($("#e-mat").value);if(m.length<4)return;
+ try{const o=await api("ordenes?mat="+encodeURIComponent(m));["marca","modelo","anio","cli","tel"].forEach(k=>{if(o[k]!==undefined&&!$("#e-"+k).value)$("#e-"+k).value=o[k]})}catch(x){}}
+async function guardar(ev){ev.preventDefault();const g=i=>$("#e-"+i).value.trim();
+ const mot=[...document.querySelectorAll("[name=mot]:checked")].map(x=>x.value),otro=$("#e-otrochk").checked?g("otro"):"";
+ if(!mot.length&&!otro)return alert("Elige al menos un motivo.");
+ const b=$("#e-ok");b.disabled=true;
+ try{const o={mat:g("mat"),marca:g("marca"),modelo:g("modelo"),anio:+g("anio"),km:+g("km"),cli:g("cli"),tel:g("tel"),mot,otro};
+  if(fotoTmp)o.foto=(await api("fotos","POST",{data:fotoTmp})).id;
+  await api("ordenes","POST",o);await cargar();fotoTmp="";ir("tablero")}catch(x){alert(x.message);b.disabled=false}}
+
+/* 3. FICHA DE LA ORDEN + historial del coche */
+let ED=false;
+function abrir(id){cur=OS.find(o=>o.id==id);ED=false;ficha()}
+const entradaHtml=o=>ED?formEd(o):`<h2>Entrada <button class="btn sec sm" style="margin-left:8px" onclick="ED=true;ficha()">Editar datos</button></h2><div>${esc(o.cli)} · <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a></div><div class="mute">${esc(mots(o))}</div>`;
+function formEd(o){const ms=[...new Set([...MOT,...o.mot])],v=k=>esc(o[k]??"");
+ return `<h2>Corregir datos de la entrada</h2><form onsubmit="guardarEd(event)"><div class="grid">
+ <div><label for="x-mat">Matrícula</label><input id="x-mat" required value="${v("mat")}" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase"></div><div><label for="x-km">Kilómetros</label><input id="x-km" type="number" inputmode="numeric" min="0" required value="${v("km")}"></div>
+ <div><label for="x-marca">Marca</label><input id="x-marca" required value="${v("marca")}"></div><div><label for="x-modelo">Modelo</label><input id="x-modelo" required value="${v("modelo")}"></div><div><label for="x-anio">Año</label><input id="x-anio" type="number" inputmode="numeric" min="1950" max="2030" required value="${v("anio")}"></div><div></div>
+ <div><label for="x-cli">Cliente</label><input id="x-cli" required value="${v("cli")}"></div><div><label for="x-tel">Teléfono</label><input id="x-tel" type="tel" required value="${v("tel")}"></div></div>
+ <label>Motivo de la visita</label><div class="chips">${ms.map(m=>`<label><input type="checkbox" name="xmot" value="${esc(m)}" ${o.mot.includes(m)?"checked":""}>${esc(m)}</label>`).join("")}<label><input type="checkbox" id="x-otrochk" ${o.otro?"checked":""} onchange="$('#x-otro').classList.toggle('hide',!this.checked)">Otro</label></div>
+ <input id="x-otro" class="${o.otro?"":"hide"}" placeholder="Describe el motivo" value="${v("otro")}" style="margin-top:8px">
+ <p style="margin-top:14px"><button class="btn">Guardar cambios</button> <button type="button" class="btn sec" onclick="ED=false;ficha()">Cancelar</button></p></form>`}
+async function guardarEd(ev){ev.preventDefault();const g=i=>$("#x-"+i).value.trim(),o=cur;
+ const mot=[...document.querySelectorAll("[name=xmot]:checked")].map(x=>x.value),otro=$("#x-otrochk").checked?g("otro"):"";
+ if(!mot.length&&!otro)return alert("Elige al menos un motivo.");
+ const n={mat:nMat(g("mat")),marca:g("marca"),modelo:g("modelo"),anio:+g("anio")||0,km:Math.round(+g("km")||0),cli:g("cli"),tel:g("tel"),mot,otro};
+ const ks=Object.keys(n).filter(k=>JSON.stringify(n[k])!==JSON.stringify(o[k]??(k=="mot"?[]:"")));
+ if(ks.length&&!await save(o,ks,n))return; // error de validación: el formulario se queda como está para corregirlo
+ ED=false;ficha()}
+function ficha(){const o=cur,libre=YO.libre||!VB,hist=OS.filter(x=>x.mat==o.mat&&x.id!=o.id);
+ const vb=o.vb=="ok"?'<span class="ok">Presupuesto aprobado</span>':o.vb=="pendiente"?'<span class="mute">Pendiente del visto bueno del taller</span>':(libre?'<button class="btn" onclick="setVB(\'ok\')">Cerrar presupuesto</button>':'<button class="btn" onclick="setVB(\'pendiente\')">Pedir visto bueno</button>');
+ $("#fd").innerHTML=`<div class="fh">${o.foto?`<img src="${src(o.foto)}" alt="">`:'<div class="sf">Sin foto</div>'}<div><span class="mat">${esc(o.mat)}</span><h1 style="font-size:1.4rem">${esc(o.marca)} ${esc(o.modelo)} · ${o.anio}</h1><span class="mute">${(+o.km).toLocaleString("es-ES")} km · entrada ${esc(o.fecha)}</span></div><button class="btn sec" style="margin-left:auto" onclick="$('#fd').close()">Cerrar</button></div>
+ <div class="fb"><label for="f-est">Estado</label><select id="f-est" onchange="cambia('estado',this.value)">${ESTADOS.map(e=>`<option ${o.estado==e?"selected":""}>${e}</option>`).join("")}</select>
+ ${entradaHtml(o)}
+ <h2>Notas para el cliente</h2><textarea rows="3" onchange="cambia('notas',this.value)" placeholder="Explica qué has encontrado y qué recomiendas">${esc(o.notas)}</textarea>
+ <h2>Fotos</h2><input type="file" accept="image/*" multiple onchange="fotos(this)"><div class="fotos">${o.fotos.map(f=>`<img src="${src(f)}" alt="Foto de la orden">`).join("")}</div>
+ <h2>Presupuesto</h2><table><tr><th>Concepto</th><th>Tipo</th><th>Importe</th></tr>${o.pres.map((l,i)=>`<tr><td>${esc(l.c)}</td><td>${esc(l.t)}</td><td>${eur(+l.i)} <button class="btn sec" style="padding:2px 8px" onclick="quitar(${i})" aria-label="Quitar línea">×</button></td></tr>`).join("")||'<tr><td colspan="3" class="mute">Añade la primera línea</td></tr>'}</table>
+ <div class="pl"><div><label for="p-c">Concepto</label><input id="p-c"></div><div><label for="p-t">Tipo</label><select id="p-t"><option>Mano de obra</option><option>Pieza</option></select></div><div><label for="p-i">Importe (€)</label><input id="p-i" type="number" inputmode="decimal" min="0" step="0.01"></div><button class="btn" onclick="linea()">Añadir</button></div>
+ <div class="tot">Base ${eur(tot(o))} · IVA 21 % ${eur(tot(o)*.21)} · <b>Total ${eur(tot(o)*1.21)}</b></div><p style="text-align:right">${vb}</p>
+ <h2>Cliente</h2><div id="cl-blk"></div>
+ <h2>Historial de este coche</h2>${hist.map(x=>`<div class="hist"><b>${esc(x.fecha)}</b> · ${esc(mots(x))} · ${esc(x.estado)} · ${eur(tot(x)*1.21)}<div class="mute">${esc(x.notas)}</div></div>`).join("")||'<p class="mute">Primera visita registrada.</p>'}${o.mod?`<p class="mute" style="font-size:.82rem;margin-top:18px">Última modificación: ${fechaHora(o.mod)} · ${esc(o.modPor)}</p>`:""}</div>`;
+ if(!$("#fd").open)$("#fd").showModal();pintaCliente()}
+/* GUARDADO CON CONTROL DE VERSIÓN. Cada orden lleva un número de versión (rev). Se envía la que tenías en pantalla y SOLO los campos que cambias:
+   si otra persona ha cambiado ESE mismo campo mientras tanto, el servidor no pisa su cambio: devuelve la orden actual (409) y aquí se carga.
+   Si ha tocado otros campos distintos, se fusiona sin molestar. Devuelve 1 = guardado, 2 = conflicto (se ha cargado lo último), 0 = error.
+   Las escrituras se encolan para que dos clics seguidos no choquen entre sí; el contenido se lee en el momento de enviar. */
+let COLA=Promise.resolve();
+const save=(o,ks,vals,mudo)=>COLA=COLA.then(()=>guarda(o,ks,vals,mudo),()=>guarda(o,ks,vals,mudo));
+async function guarda(o,ks,vals,mudo){
+ try{Object.assign(o,await api("ordenes/"+o.id,"PUT",{rev:o.rev||0,...Object.fromEntries(ks.map(k=>[k,vals&&k in vals?vals[k]:o[k]]))}));return 1}
+ catch(x){if(x.actual){Object.assign(o,x.actual);if(!mudo)alert(x.message);return 2}if(!mudo)alert("No se ha podido guardar: "+x.message);return 0}}
+// Aplica un cambio local, lo guarda y redibuja la ficha. Si falla, deshace el cambio local.
+async function edita(ks,fn){const o=cur,ant=JSON.stringify(ks.map(k=>o[k]));fn(o);
+ if(await save(o,ks)==0)JSON.parse(ant).forEach((v,i)=>o[ks[i]]=v);ficha()}
+async function cambia(k,v){const o=cur,ant=o[k];o[k]=v;const r=await save(o,[k]);if(r==0)o[k]=ant;if(r!=1)ficha()}
+async function fotos(i){for(const f of i.files){try{const id=(await api("fotos","POST",{data:await comprime(f)})).id;cur.fotos.push(id)}catch(x){alert(x.message)}}await save(cur,["fotos"]);ficha()}
+function linea(){const c=$("#p-c").value.trim(),i=$("#p-i").value;if(!c||i==="")return;edita(["pres","vb"],o=>{o.pres.push({c,t:$("#p-t").value,i:+i});o.vb=""})}
+function quitar(i){edita(["pres","vb"],o=>{o.pres.splice(i,1);o.vb=""})}
+function setVB(v){edita(["vb"],o=>{o.vb=v})}
+/* CLIENTE: enviar el presupuesto (versión congelada) y dar el enlace del portal. El enlace se muestra una sola vez al generarlo. */
+let ENL=null;
+const fechaC=t=>new Date(t).toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"});
+const linPres=l=>JSON.stringify((l||[]).map(x=>[x.c,x.t,+x.i]));
+const mismoPres=o=>{const v=(o.presV||[]).at(-1);return !!v&&linPres(v.lineas)===linPres(o.pres)};
+async function pintaCliente(){const o=cur,b=$("#cl-blk");if(!b)return;
+ if(typeof API!=="undefined"&&!API){b.innerHTML='<p class="mute">Sin conexión con el servidor: modo demostración.</p>';return}
+ const v=(o.presV||[]).at(-1),sin=!mismoPres(o),puede=o.vb=="ok"&&o.pres.length>0&&sin;
+ let e={};try{e=await api(`ordenes/${o.id}/enlace`)}catch(x){}
+ if(cur!==o||!$("#cl-blk"))return;
+ const hay=!!(e.activo||e.caducado);
+ $("#cl-blk").innerHTML=`<div class="cl"><p style="margin:0 0 8px"><b>Presupuesto:</b> ${v?`enviado v${v.n} · ${fechaC(v.enviada)} · ${eur(v.total)}${sin?' <span class="vbp">Hay cambios sin enviar</span>':""}`:'<span class="mute">aún no se ha enviado</span>'}</p>${decTxt(v)}
+ <button class="btn" ${puede?"":"disabled"} onclick="enviarPres()">Enviar presupuesto al cliente</button>${puede?"":`<span class="mute" style="margin-left:8px;font-size:.88rem">${!o.pres.length?"Añade líneas al presupuesto.":o.vb!="ok"?"Cierra o aprueba el presupuesto primero.":v?.dec?.resultado=="rechazado"?"El cliente lo rechazó: modifica el presupuesto para poder enviar una versión nueva.":"Ya está enviado."}</span>`}
+ <p style="margin:16px 0 8px"><b>Enlace del cliente:</b> ${e.activo?`activo hasta el ${fechaC(e.exp)}`:e.caducado?"caducado":'<span class="mute">sin generar</span>'}</p>
+ <button class="btn sec" onclick="genEnlace(${hay})">${hay?"Generar uno nuevo":"Generar enlace"}</button>${e.activo?' <button class="btn sec" onclick="anulaEnlace()">Anular</button>':""}
+ ${ENL&&ENL.id==o.id?`<div class="enl"><input id="enl-url" readonly value="${esc(ENL.url)}" onclick="this.select()"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="copiaEnlace()">Copiar enlace</button><a class="btn sec" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(ENL.wa)}">Enviar por WhatsApp</a></div><p class="mute" style="font-size:.85rem;margin:8px 0 0">Cópialo ahora: no se vuelve a mostrar. Si lo pierdes, genera uno nuevo (el anterior dejará de funcionar).</p></div>`:""}</div>`}
+async function enviarPres(){const o=cur;try{Object.assign(o,await api(`ordenes/${o.id}/presupuesto`,"POST",{rev:o.rev||0}));ficha()}catch(x){if(x.actual){Object.assign(o,x.actual);alert(x.message);ficha()}else alert(x.message)}}
+async function genEnlace(hay){if(hay&&!confirm("Generar uno nuevo anula el enlace actual: el cliente tendrá que usar el nuevo. ¿Continuar?"))return;const o=cur;
+ try{const r=await api(`ordenes/${o.id}/enlace`,"POST",{}),url=location.origin+"/cliente.html#"+r.token;
+  ENL={id:o.id,url,wa:"https://wa.me/?text="+encodeURIComponent(`Hola${o.cli?" "+o.cli.split(" ")[0]:""}, aquí puedes ver el estado de tu ${o.marca} ${o.modelo} y su presupuesto: ${url}`)};pintaCliente()}catch(x){alert(x.message)}}
+async function anulaEnlace(){if(!confirm("¿Anular el enlace? El cliente dejará de poder verlo."))return;try{await api(`ordenes/${cur.id}/enlace`,"POST",{accion:"revocar"});ENL=null;pintaCliente()}catch(x){alert(x.message)}}
+function copiaEnlace(){const i=$("#enl-url");i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(()=>document.execCommand("copy"))}
+$("#fd").addEventListener("close",()=>{ENL=null});
+$("#fd").addEventListener("close",()=>{if(vista=="tablero")tablero();else if(vista=="buscar")resultados()});
+const comprime=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*k;c.height=b.height*k;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.72)};
+
+cargar().then(ok=>ok&&pintar()).catch(x=>{$("#v").innerHTML='<p class="mute">No se ha podido cargar: '+esc(x.message)+"</p>"});
+// refresco suave del tablero (por si el taller te asigna un coche)
+setInterval(async()=>{if(!["tablero","buscar"].includes(vista)||$("#fd").open||document.hidden)return;try{OS=await api("ordenes");vista=="tablero"?tablero():resultados()}catch(x){}},45000);
+</script></body></html>
